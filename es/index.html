@@ -22,6 +22,7 @@
     <!-- End Google Tag Manager -->
 
     <meta charset="UTF-8">
+    <script src="../category-transition.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Diseño multimedia en Buenos Aires | Johana Dávila</title>
     <link rel="canonical" href="https://yoyithestudio.com/es/">
@@ -212,15 +213,15 @@
             </div>
 
             <!-- Mantenemos el Eslogan en Inglés -->
-            <h1 class="font-display text-5xl sm:text-6xl md:text-7xl lg:text-8xl mt-12 mb-10 lg:mb-20 leading-none lg:leading-tight tracking-normal md:tracking-wide text-white text-center w-full px-4"
+            <h1 class="gsap-hero-title font-display text-5xl sm:text-6xl md:text-7xl lg:text-8xl mt-12 mb-10 lg:mb-20 leading-none lg:leading-tight tracking-normal md:tracking-wide text-white text-center w-full px-4"
                 style="animation-delay: 0.5s;">
-                <span class="block lg:inline"><span class="text-yoyi-green">CRAFTED</span> <span
-                        class="text-yoyi-yellow">WITH</span></span>
-                <span class="block lg:inline"><span class="text-yoyi-blue">CARE</span><span
-                        class="text-yoyi-pink">!</span></span>
+                <span class="block lg:inline"><span class="hero-word text-yoyi-green">CRAFTED</span> <span
+                        class="hero-word text-yoyi-yellow">WITH</span></span>
+                <span class="block lg:inline"><span class="hero-word text-yoyi-blue">CARE</span><span
+                        class="hero-word text-yoyi-pink">!</span></span>
             </h1>
 
-            <section class="work-carousel w-[90%] md:w-full max-w-5xl mx-auto mb-6 relative z-20" aria-label="Trabajos destacados">
+            <section class="gsap-hero-carousel work-carousel w-[90%] md:w-full max-w-5xl mx-auto mb-6 relative z-20" aria-label="Trabajos destacados">
                 <div class="work-track" tabindex="0" id="featured-work">
                     <article class="work-slide">
                         <iframe class="work-video" data-src="https://player.vimeo.com/video/1229741468" title="RESURUN × Nike" loading="lazy" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
@@ -240,14 +241,14 @@
                     </article>
                 </div>
                 <div class="work-controls" hidden>
-                    <button type="button" class="work-toggle" data-pause aria-label="Pausar carrusel" aria-pressed="false"><span aria-hidden="true">Ⅱ</span></button>
+                    <button type="button" class="work-toggle" data-pause aria-label="Pausar carrusel" aria-pressed="false"><span aria-hidden="true"></span></button>
                     <button type="button" data-direction="-1" aria-controls="featured-work" aria-label="Anterior">←</button>
                     <button type="button" data-direction="1" aria-controls="featured-work" aria-label="Siguiente">→</button>
                 </div>
             </section>
 
             <div
-                class="flex flex-col sm:flex-row gap-4 md:gap-6 justify-center items-center mt-4 relative z-20 w-[90%] md:w-auto">
+                class="gsap-hero-actions flex flex-col sm:flex-row gap-4 md:gap-6 justify-center items-center mt-4 relative z-20 w-[90%] md:w-auto">
                 <button id="mobileViewProjectsBtn"
                     class="md:hidden w-full btn-primary px-6 py-3 rounded-full border-2 border-black text-base font-bold bg-white text-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">Ver
                     Proyectos</button>
@@ -272,14 +273,8 @@
                 <text style="font-family: var(--font-display); font-weight: 800" font-size="36" fill="#1C1C1C" text-transform="uppercase"
                     letter-spacing="2" dy="12">
                     <textPath href="#snake-path" startOffset="0">
-                        CRAFTED WITH CARE ✺ COLOR ✺ SHAPES · MOTION GRAPHICS · BRANDING ✦ YOYI.THESTUDIO ✦ POR JOHANA
-                        DÁVILA ✺ CRAFTED WITH CARE ✺ COLOR ✺ SHAPES · MOTION GRAPHICS · BRANDING ✦ YOYI.THESTUDIO ✦ POR
-                        JOHANA DÁVILA ✺ CRAFTED WITH CARE ✺ COLOR ✺ SHAPES · MOTION GRAPHICS · BRANDING ✦ YOYI.THESTUDIO
-                        ✦ POR JOHANA DÁVILA ✺ CRAFTED WITH CARE ✺ COLOR ✺ SHAPES · MOTION GRAPHICS · BRANDING ✦
-                        YOYI.THESTUDIO ✦ POR JOHANA DÁVILA ✺ CRAFTED WITH CARE ✺ COLOR ✺ SHAPES · MOTION GRAPHICS ·
-                        BRANDING ✦ YOYI.THESTUDIO ✦ POR JOHANA DÁVILA ✺ CRAFTED WITH CARE ✺ COLOR ✺ SHAPES · MOTION
-                        GRAPHICS · BRANDING ✦ YOYI.THESTUDIO ✦ POR JOHANA DÁVILA ✺
-                        <animate attributeName="startOffset" from="0" to="-2000" dur="15s" repeatCount="indefinite" />
+                        <tspan class="wavy-copy">MORE WORK ON BEHANCE ✦ 2027 IS LOADING... ✦ NEW SHOWREEL IN THE OVEN ✦ GOOD THINGS TAKE TIME ✦ CAN’T WAIT TO CREATE WITH YOU ✦ YOYI.THESTUDIO ✦&#160;</tspan><tspan>MORE WORK ON BEHANCE ✦ 2027 IS LOADING... ✦ NEW SHOWREEL IN THE OVEN ✦ GOOD THINGS TAKE TIME ✦ CAN’T WAIT TO CREATE WITH YOU ✦ YOYI.THESTUDIO ✦&#160;</tspan><tspan>MORE WORK ON BEHANCE ✦ 2027 IS LOADING... ✦ NEW SHOWREEL IN THE OVEN ✦ GOOD THINGS TAKE TIME ✦ CAN’T WAIT TO CREATE WITH YOU ✦ YOYI.THESTUDIO ✦&#160;</tspan><tspan>MORE WORK ON BEHANCE ✦ 2027 IS LOADING... ✦ NEW SHOWREEL IN THE OVEN ✦ GOOD THINGS TAKE TIME ✦ CAN’T WAIT TO CREATE WITH YOU ✦ YOYI.THESTUDIO ✦&#160;</tspan>
+                        <animate class="wavy-text-animation" attributeName="startOffset" from="0" to="-3600" dur="40s" repeatCount="indefinite" />
                     </textPath>
                 </text>
             </svg>
@@ -287,14 +282,14 @@
 
         <section id="projects" class="hidden md:block py-32 px-6 bg-[#FFF8F0]">
             <div class="max-w-[1400px] mx-auto flex flex-col items-center">
-                <div class="mb-20 text-center reveal-on-scroll">
+                <div class="gsap-projects-heading mb-20 text-center">
                     <h2 class="font-display text-5xl md:text-7xl text-black uppercase">
                         Proyectos <span class="text-yoyi-green">Destacados</span>
                     </h2>
                 </div>
 
                 <div id="sortable-cards"
-                    class="flex flex-wrap lg:flex-nowrap justify-center items-center gap-6 lg:gap-10 w-full reveal-on-scroll">
+                    class="gsap-projects-grid flex flex-wrap lg:flex-nowrap justify-center items-center gap-6 lg:gap-10 w-full">
                     <div class="draggable-card-wrapper relative">
                         <a href="uxui.html"
                             class="project-card group relative overflow-hidden block w-[260px] h-[380px] rounded-3xl border-4 border-black shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] cursor-grab active:cursor-grabbing transition-transform hover:-translate-y-3 duration-300"
@@ -541,30 +536,31 @@
             </div>
         </section>
 
-        <section class="block lg:hidden py-16 px-6 bg-[#FFF8F0] border-t-8 border-black text-center relative z-10">
-            <div class="max-w-md mx-auto">
-                <h2 class="font-display text-4xl text-black uppercase mb-4 leading-tight">
-                    ¿lo ves desde <span class="text-yoyi-pink drop-shadow-[2px_2px_0px_rgba(0,0,0,1)]">el</span>
-                    celular?
-                </h2>
-                <p class="font-mono text-base text-black mb-8 font-bold">
-                    Puedes explorar todos mis proyectos en el celular, pero algunas animaciones y detalles interactivos
-                    se aprecian mejor en una computadora.
+        <section class="gsap-site-credit site-credit" aria-label="Crédito de diseño y desarrollo web">
+            <div class="site-credit__inner">
+                <span class="site-credit__spark" aria-hidden="true">✦</span>
+                <p class="site-credit__copy">
+                    <span class="site-credit__line site-credit__line--intro">Y obvio,</span>
+                    <span class="site-credit__line">esta web también la <span
+                            class="site-credit__highlight">diseñé</span> y la <span
+                            class="site-credit__highlight">armé</span> yo.</span>
                 </p>
+                <span class="site-credit__signature" aria-hidden="true">YOYI.THESTUDIO · 2026</span>
             </div>
+            <span class="site-credit__rule" aria-hidden="true"></span>
         </section>
 
         <!-- Let's Talk intacta en inglés con botón en español -->
-        <section id="lets-talk" class="py-16 px-6 bg-[#F6C445]">
+        <section id="lets-talk" class="gsap-cta py-16 px-6 bg-[#F6C445]">
             <div class="max-w-6xl mx-auto text-center">
-                <h2 class="font-display text-black uppercase flex flex-col items-center justify-center mb-10">
-                    <span class="text-3xl md:text-4xl lg:text-5xl tracking-wide mb-4">LET'S SEE WHAT YOU HAVE</span>
+                <h2 class="gsap-cta-heading font-display text-black uppercase flex flex-col items-center justify-center mb-10">
+                    <span class="gsap-cta-line text-3xl md:text-4xl lg:text-5xl tracking-wide mb-4">LET'S SEE WHAT YOU HAVE</span>
                     <span
-                        class="bg-white px-8 py-3 md:py-4 border-4 border-black text-6xl md:text-8xl lg:text-[7.5rem] leading-none shadow-[8px_8px_0px_0px_rgba(0,0,0,1)]">IN
+                        class="gsap-cta-line bg-white px-8 py-3 md:py-4 border-4 border-black text-6xl md:text-8xl lg:text-[7.5rem] leading-none shadow-[8px_8px_0px_0px_rgba(0,0,0,1)]">IN
                         MIND</span>
                 </h2>
                 <a href="https://forms.gle/FRv6WY26vhGmYYKQ6" target="_blank"
-                    class="inline-flex items-center justify-center gap-2 md:gap-3 px-8 py-4 md:px-12 md:py-6 rounded-full font-bold text-lg md:text-2xl border-4 border-black bg-[#1C1C1C] text-white hover:bg-white hover:!text-black hover:scale-105 transition-all duration-300 shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]">
+                    class="gsap-cta-button inline-flex items-center justify-center gap-2 md:gap-3 px-8 py-4 md:px-12 md:py-6 rounded-full font-bold text-lg md:text-2xl border-4 border-black bg-[#1C1C1C] text-white hover:bg-white hover:!text-black transition-colors duration-300 shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]">
                     Enviar info del proyecto
                     <svg class="w-6 h-6 md:w-8 md:h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -660,6 +656,8 @@
         </footer>
     </div>
 
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
     <script src="../script.js"></script>
 </body>
 

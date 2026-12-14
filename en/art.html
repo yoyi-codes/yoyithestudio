@@ -21,6 +21,7 @@
     <!-- End Google Tag Manager -->
 
     <meta charset="UTF-8">
+    <script src="../category-transition.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Digital Art &amp; Illustration | YOYI.THE STUDIO</title>
     <link rel="canonical" href="https://yoyithestudio.com/en/art.html">
@@ -443,27 +444,29 @@
             </div>
         </main>
 
-        <section class="py-20 px-6 bg-[#F6C445] border-t-8 border-black relative z-10">
-            <div class="max-w-6xl mx-auto flex flex-col lg:flex-row items-center gap-12 reveal">
-                <div class="w-full lg:w-1/2 text-center lg:text-left">
-                    <h2 class="font-display text-5xl md:text-6xl text-black uppercase mb-6 leading-tight">
-                        They look pretty cool in <span class="text-white drop-shadow-[4px_4px_0px_rgba(0,0,0,1)]">real life</span>, right?
+        <section id="art-finale" class="art-finale" aria-labelledby="art-finale-title">
+            <span class="art-finale__shape art-finale__shape--circle" aria-hidden="true"></span>
+            <span class="art-finale__shape art-finale__shape--diamond" aria-hidden="true"></span>
+            <div class="art-finale__layout">
+                <div class="art-finale__copy">
+                    <h2 id="art-finale-title" class="art-finale__title">
+                        Beyond <span>the screen.</span>
                     </h2>
-                    <p class="font-mono text-xl text-black/80 mb-8 font-bold">
-                        Commissions are always open and i'm always down to draw
-                    </p>
-                    <a href="https://forms.gle/FRv6WY26vhGmYYKQ6" target="_blank" class="inline-flex items-center gap-3 px-10 py-5 rounded-full font-bold text-xl border-4 border-black bg-[#1C1C1C] text-white hover:bg-white hover:!text-black hover:scale-105 transition-all duration-300 shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]">
-                        Commission Me
+                    <a href="https://forms.gle/FRv6WY26vhGmYYKQ6" target="_blank" rel="noopener" class="art-finale__cta">
+                        Let’s make something <span aria-hidden="true">↗</span>
                     </a>
                 </div>
 
-                <div class="w-full lg:w-1/2 flex justify-center">
-                    <div class="commission-slideshow relative w-full max-w-[450px] aspect-[4/5] border-8 border-black rounded-3xl overflow-hidden shadow-[12px_12px_0px_0px_rgba(0,0,0,1)] bg-white mx-auto">
-                        <img src="../assets/art/mockupvendimia.webp" alt="Vendimia Mockup" loading="lazy">
-                        <img src="../assets/art/mockupsolefest.webp" alt="Solefest Mockup" loading="lazy">
-                        <img src="../assets/art/mockupbunda.webp" alt="Bunda Mockup" loading="lazy">
-                        <img src="../assets/art/mockupmenina.webp" alt="Menina Mockup" loading="lazy">
-                        <img src="../assets/art/mockupouioui.webp" alt="Oui Oui Mockup" loading="lazy">
+                <div class="art-finale__visual">
+                    <div class="art-finale__frame">
+                        <span class="art-finale__tape" aria-hidden="true"></span>
+                        <div class="commission-slideshow relative w-full aspect-[4/5] border-8 border-black rounded-3xl overflow-hidden bg-white">
+                            <img src="../assets/art/mockupvendimia.webp" alt="Vendimia Mockup" loading="lazy" fetchpriority="high">
+                            <img src="../assets/art/mockupsolefest.webp" alt="Solefest Mockup" loading="lazy">
+                            <img src="../assets/art/mockupbunda.webp" alt="Bunda Mockup" loading="lazy">
+                            <img src="../assets/art/mockupmenina.webp" alt="Menina Mockup" loading="lazy">
+                            <img src="../assets/art/mockupouioui.webp" alt="Oui Oui Mockup" loading="lazy">
+                        </div>
                     </div>
                 </div>
             </div>
@@ -483,6 +486,8 @@
 
     </div>
 
-    <script src="../script.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+    <script defer src="../script.js"></script>
 </body>
 </html>

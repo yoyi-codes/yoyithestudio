@@ -22,6 +22,7 @@
     <!-- End Google Tag Manager -->
 
     <meta charset="UTF-8">
+    <script src="../category-transition.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Branding e identidad visual | YOYI.THE STUDIO</title>
     <link rel="canonical" href="https://yoyithestudio.com/es/branding.html">
@@ -300,11 +301,18 @@
             </div>
 
             <!-- Contenedor de Detalles -->
-            <div id="project-details-container" class="hidden min-h-screen transition-all duration-500">
-                <button id="btn-close-project"
-                    class="mb-12 inline-flex items-center gap-2 bg-white text-black font-display text-lg px-8 py-3 rounded-full border-4 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:scale-105 transition-transform uppercase relative z-20">
-                    ← Volver a proyectos
-                </button>
+            <div id="project-details-container" class="hidden min-h-screen transition-all duration-500 scroll-mt-28">
+                <div
+                    class="branding-detail-nav relative z-20 flex flex-wrap items-center justify-between gap-4 mb-12 py-3">
+                    <button id="btn-close-project"
+                        class="inline-flex items-center gap-2 bg-white text-black font-display text-sm md:text-lg px-6 md:px-8 py-3 rounded-full border-4 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:-translate-y-1 transition-transform uppercase">
+                        &larr; Volver a Branding
+                    </button>
+                    <a href="/es/#projects"
+                        class="inline-flex items-center gap-2 text-white font-display text-xs md:text-sm uppercase tracking-wide border-b-2 border-[#F4939D] pb-1 hover:text-yoyi-pink transition-colors">
+                        Todas las categorías &nearr;
+                    </a>
+                </div>
 
                 <!-- CACHUCHA CONTENT -->
                 <div id="brand-1" class="project-detail-content hidden text-white relative">
@@ -610,18 +618,18 @@
                         class="bg-[#2A2A2A] border-4 border-black rounded-3xl p-8 md:p-12 shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] relative z-10">
                         <h3 class="font-display text-3xl text-[#F4939D] mb-6">Sí... esta es mi marca.</h3>
                         <p class="font-mono text-lg leading-relaxed opacity-90">
-                            Quería que fuera divertida, un poco rara, pero totalmente coherente. Mi proceso de diseño es
-                            bastante simple: me dejo llevar por lo que amo. Por eso vas a ver tanto de mi obsesión con
-                            las formas geométricas, personajes expresivos y la ilustración en todo lo que hago.
+                            Mi proceso de diseño es bastante simple: me dejo llevar por lo que amo. Por eso vas a ver
+                            tanto de mi obsesión con las formas geométricas, personajes expresivos y la ilustración en
+                            todo lo que hago.
                             <br><br>
                             Siempre me ha gustado la idea de que el diseño sea algo tangible. Se trata de cosas que
                             realmente puedes usar o tener en tu espacio. ¿Los colores? Son literalmente los tonos que
-                            elijo para mi propia ropa y mis espacios. Es algo muy personal de principio a fin. Incluso
-                            los detalles del logo, como la forma en que jugué con la puntuación en 'studiO', vienen
-                            simplemente de divertirme con la lógica del diseño.
+                            elijo para mi propia ropa del día a día y mis espacios. Es algo muy personal de principio a
+                            fin. Incluso los detalles del logo, como la forma en que jugué con la puntuación en
+                            'studiO', vienen simplemente de divertirme con la lógica del diseño.
                             <br><br>
                             Quería mostrar mi forma de pensar, y esta identidad es la versión más honesta de mi visión
-                            creativa. Me hace muy feliz que por fin esté allá afuera.
+                            creativa.
                         </p>
                     </div>
                 </div>
@@ -640,7 +648,8 @@
         </footer>
     </div>
 
-    <script src="../script.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+    <script defer src="../script.js"></script>
 </body>
 
 </html>

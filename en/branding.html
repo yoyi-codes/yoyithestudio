@@ -22,6 +22,7 @@
     <!-- End Google Tag Manager -->
 
     <meta charset="UTF-8">
+    <script src="../category-transition.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Branding &amp; Visual Identity | YOYI.THE STUDIO</title>
     <link rel="canonical" href="https://yoyithestudio.com/en/branding.html">
@@ -283,11 +284,18 @@
             </div>
 
             <!-- Contenedor de Detalles -->
-            <div id="project-details-container" class="hidden min-h-screen transition-all duration-500">
-                <button id="btn-close-project"
-                    class="mb-12 inline-flex items-center gap-2 bg-white text-black font-display text-lg px-8 py-3 rounded-full border-4 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:scale-105 transition-transform uppercase relative z-20">
-                    ← Back to Projects
-                </button>
+            <div id="project-details-container" class="hidden min-h-screen transition-all duration-500 scroll-mt-28">
+                <div
+                    class="branding-detail-nav relative z-20 flex flex-wrap items-center justify-between gap-4 mb-12 py-3">
+                    <button id="btn-close-project"
+                        class="inline-flex items-center gap-2 bg-white text-black font-display text-sm md:text-lg px-6 md:px-8 py-3 rounded-full border-4 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:-translate-y-1 transition-transform uppercase">
+                        &larr; Back to Branding
+                    </button>
+                    <a href="/en/#projects"
+                        class="inline-flex items-center gap-2 text-white font-display text-xs md:text-sm uppercase tracking-wide border-b-2 border-[#F4939D] pb-1 hover:text-yoyi-pink transition-colors">
+                        All project categories &nearr;
+                    </a>
+                </div>
 
                 <!-- CACHUCHA CONTENT -->
                 <div id="brand-1" class="project-detail-content hidden text-white relative">
@@ -579,20 +587,20 @@
 
                     <div
                         class="bg-[#2A2A2A] border-4 border-black rounded-3xl p-8 md:p-12 shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] relative z-10">
-                        <h3 class="font-display text-3xl text-[#F4939D] mb-6">Yep.. this is my brand.</h3>
+                        <h3 class="font-display text-3xl text-[#F4939D] mb-6">Yes... this is my brand.</h3>
                         <p class="font-mono text-lg leading-relaxed opacity-90">
-                            I wanted it to be fun, a bit weird, but totally cohesive. My design process is pretty
-                            simple: I follow what I love. That’s why you’ll see so much of my obsession with geometric
-                            shapes, expressive characters, and illustration in everything I do.
+                            My design process is pretty simple: I let myself be guided by what I love. That's why you'll
+                            see so much of my obsession with geometric shapes, expressive characters, and illustration
+                            in everything I do.
                             <br><br>
-                            I’ve always liked the idea of design being something tangible. it’s about things you can
-                            actually wear or have in your space. The colors? They’re just the tones I pick for my own
-                            clothes and my own spaces. It’s personal, through and through. Even the logo details, like
-                            how I played with the punctuation in the studiO, come from a place of just having fun with
+                            I've always loved the idea of design becoming something tangible: things you can actually
+                            use or have in your space. The colors? They're literally the shades I choose for my everyday
+                            clothes and my spaces. It's personal from beginning to end. Even the details in the logo,
+                            like the way I played with the punctuation in 'studiO', came simply from having fun with
                             design logic.
                             <br><br>
-                            I wanted to show how I think and this identity is the most honest version of my creative
-                            vision, I’m pretty happy it’s finally out there.
+                            I wanted to show the way I think, and this identity is the most honest version of my creative
+                            vision.
                         </p>
                     </div>
                 </div>
@@ -611,7 +619,8 @@
         </footer>
     </div>
 
-    <script src="../script.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+    <script defer src="../script.js"></script>
 </body>
 
 </html>

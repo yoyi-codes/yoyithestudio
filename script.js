@@ -175,8 +175,385 @@ document.addEventListener('DOMContentLoaded', () => {
     const mobileMenu = document.getElementById('mobileMenu');
     const logo = document.querySelector('.logo-pop');
     const marqueeContainer = document.querySelector('.marquee-container');
+    const wavyTickers = document.querySelectorAll('.wavy-svg');
 
     const mobileViewProjectsBtn = document.getElementById('mobileViewProjectsBtn');
+
+    if (wavyTickers.length) {
+        const syncWavyTickers = () => {
+            wavyTickers.forEach(ticker => {
+                const copy = ticker.querySelector('.wavy-copy');
+                const animation = ticker.querySelector('.wavy-text-animation');
+                if (!copy || !animation || typeof copy.getComputedTextLength !== 'function') return;
+
+                const loopLength = copy.getComputedTextLength();
+                if (!loopLength) return;
+
+                // The reset now matches one complete copy, so the ticker loops without a jump.
+                animation.setAttribute('to', String(-loopLength));
+                animation.setAttribute('dur', `${(loopLength / 90).toFixed(2)}s`);
+                if (typeof animation.beginElement === 'function') animation.beginElement();
+            });
+        };
+
+        if (document.fonts?.ready) {
+            document.fonts.ready.then(syncWavyTickers);
+        } else {
+            window.addEventListener('load', syncWavyTickers, { once: true });
+        }
+    }
+
+    const initGsapExperience = () => {
+        const gsapInstance = window.gsap;
+        const scrollTrigger = window.ScrollTrigger;
+        if (!gsapInstance) return;
+        if (scrollTrigger) gsapInstance.registerPlugin(scrollTrigger);
+
+        const motionMedia = gsapInstance.matchMedia();
+
+        motionMedia.add('(prefers-reduced-motion: no-preference)', () => {
+            const cleanup = [];
+            const heroTitle = document.querySelector('.gsap-hero-title');
+            const heroWords = gsapInstance.utils.toArray('.hero-word');
+            const heroCarousel = document.querySelector('.gsap-hero-carousel');
+            const heroActions = document.querySelector('.gsap-hero-actions');
+
+            if (heroWords.length) {
+                gsapInstance.set(heroWords, { transformOrigin: '50% 70%' });
+                const heroTimeline = gsapInstance.timeline({ defaults: { ease: 'power3.out' } });
+
+                heroTimeline.from(heroWords, {
+                    yPercent: 110,
+                    opacity: 0,
+                    rotation: index => [-4, 3, -2, 4][index % 4],
+                    duration: 0.9,
+                    stagger: 0.11,
+                    ease: 'back.out(1.45)'
+                });
+
+                if (heroCarousel) {
+                    heroTimeline.from(heroCarousel, {
+                        y: 34,
+                        opacity: 0,
+                        scale: 0.985,
+                        duration: 0.75
+                    }, '-=0.48');
+                }
+
+                if (heroActions?.children.length) {
+                    heroTimeline.from(heroActions, {
+                        y: 22,
+                        opacity: 0,
+                        duration: 0.55
+                    }, '-=0.38');
+                }
+
+                if (heroTitle) {
+                    const bounceWords = () => {
+                        gsapInstance.fromTo(heroWords, { scale: 0.94 }, {
+                            scale: 1,
+                            duration: 0.72,
+                            stagger: { each: 0.05, from: 'random' },
+                            ease: 'elastic.out(1, 0.35)',
+                            overwrite: 'auto'
+                        });
+                    };
+                    heroTitle.addEventListener('pointerdown', bounceWords);
+                    cleanup.push(() => heroTitle.removeEventListener('pointerdown', bounceWords));
+                }
+            }
+
+            const siteCredit = document.querySelector('.gsap-site-credit');
+            if (siteCredit && scrollTrigger) {
+                const creditLines = gsapInstance.utils.toArray('.site-credit__line', siteCredit);
+                const creditHighlights = gsapInstance.utils.toArray('.site-credit__highlight', siteCredit);
+                const creditSpark = siteCredit.querySelector('.site-credit__spark');
+                const creditSignature = siteCredit.querySelector('.site-credit__signature');
+                const creditRule = siteCredit.querySelector('.site-credit__rule');
+                const creditTimeline = gsapInstance.timeline({
+                    scrollTrigger: {
+                        trigger: siteCredit,
+                        start: 'top 82%',
+                        once: true
+                    },
+                    defaults: { ease: 'power3.out' }
+                });
+
+                gsapInstance.set(creditHighlights, { '--highlight-progress': 0 });
+
+                if (creditRule) {
+                    creditTimeline.from(creditRule, {
+                        scaleX: 0,
+                        duration: 0.7
+                    });
+                }
+
+                if (creditSpark) {
+                    creditTimeline.from(creditSpark, {
+                        scale: 0.45,
+                        rotation: -55,
+                        opacity: 0,
+                        duration: 0.72,
+                        ease: 'back.out(1.8)'
+                    }, '-=0.52');
+                }
+
+                if (creditLines.length) {
+                    creditTimeline.from(creditLines, {
+                        y: 34,
+                        opacity: 0,
+                        duration: 0.68,
+                        stagger: 0.12
+                    }, '-=0.48');
+                }
+
+                if (creditHighlights.length) {
+                    creditTimeline.to(creditHighlights, {
+                        '--highlight-progress': 1,
+                        duration: 0.55,
+                        stagger: 0.12,
+                        ease: 'power2.out'
+                    }, '-=0.28');
+                }
+
+                if (creditSignature) {
+                    creditTimeline.from(creditSignature, {
+                        x: -18,
+                        opacity: 0,
+                        duration: 0.48
+                    }, '-=0.34');
+                }
+            }
+
+            const cta = document.querySelector('.gsap-cta');
+            if (cta && scrollTrigger) {
+                const ctaLines = gsapInstance.utils.toArray('.gsap-cta-line', cta);
+                const ctaButton = cta.querySelector('.gsap-cta-button');
+                const ctaTimeline = gsapInstance.timeline({
+                    scrollTrigger: {
+                        trigger: cta,
+                        start: 'top 82%',
+                        once: true
+                    }
+                });
+
+                if (ctaLines[0]) {
+                    ctaTimeline.from(ctaLines[0], {
+                        x: -54,
+                        opacity: 0,
+                        duration: 0.68,
+                        ease: 'power3.out'
+                    });
+                }
+
+                if (ctaLines[1]) {
+                    ctaTimeline.from(ctaLines[1], {
+                        scale: 0.78,
+                        rotation: -3,
+                        opacity: 0,
+                        duration: 0.78,
+                        ease: 'back.out(1.65)'
+                    }, '-=0.36');
+                }
+
+                if (ctaButton) {
+                    ctaTimeline.from(ctaButton, {
+                        y: 28,
+                        opacity: 0,
+                        duration: 0.55,
+                        ease: 'power3.out'
+                    }, '-=0.3');
+                }
+            }
+
+            return () => cleanup.forEach(removeListener => removeListener());
+        });
+
+        motionMedia.add('(min-width: 768px) and (prefers-reduced-motion: no-preference)', () => {
+            const projects = document.querySelector('#projects');
+            const heading = projects?.querySelector('.gsap-projects-heading');
+            const cards = projects ? gsapInstance.utils.toArray('.draggable-card-wrapper', projects) : [];
+            if (!projects || !cards.length || !scrollTrigger) return;
+
+            const projectsTimeline = gsapInstance.timeline({
+                scrollTrigger: {
+                    trigger: projects,
+                    start: 'top 78%',
+                    once: true
+                }
+            });
+
+            if (heading) {
+                projectsTimeline.from(heading, {
+                    y: 34,
+                    opacity: 0,
+                    duration: 0.6,
+                    ease: 'power3.out'
+                });
+            }
+
+            projectsTimeline.from(cards, {
+                y: 76,
+                opacity: 0,
+                scale: 0.92,
+                rotation: index => [-4, 3, -2, 4][index % 4],
+                duration: 0.82,
+                stagger: 0.12,
+                ease: 'back.out(1.35)',
+                onComplete: () => gsapInstance.set(cards, { clearProps: 'transform,opacity' })
+            }, '-=0.28');
+        });
+
+        const artFinale = document.querySelector('.art-finale');
+        if (artFinale && scrollTrigger) {
+            motionMedia.add('(min-width: 900px) and (pointer: fine) and (prefers-reduced-motion: no-preference)', () => {
+                const layers = [
+                    ['.art-finale__shape--circle', -26, 26],
+                    ['.art-finale__shape--diamond', 16, -16],
+                    ['.art-finale__visual', 12, -12]
+                ];
+
+                layers.forEach(([selector, startY, endY]) => {
+                    gsapInstance.fromTo(artFinale.querySelector(selector), { y: startY }, {
+                        y: endY,
+                        ease: 'none',
+                        scrollTrigger: {
+                            trigger: artFinale,
+                            start: 'top bottom',
+                            end: 'clamp(bottom top)',
+                            scrub: 0.3
+                        }
+                    });
+                });
+            });
+        }
+
+        motionMedia.add('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)', () => {
+            const cleanup = [];
+            const heroTitle = document.querySelector('.gsap-hero-title');
+            const heroWords = gsapInstance.utils.toArray('.hero-word');
+
+            if (heroTitle && heroWords.length) {
+                const xSetters = heroWords.map(word => gsapInstance.quickTo(word, 'x', { duration: 0.5, ease: 'power3.out' }));
+                const ySetters = heroWords.map(word => gsapInstance.quickTo(word, 'y', { duration: 0.5, ease: 'power3.out' }));
+                const rotationSetters = heroWords.map(word => gsapInstance.quickTo(word, 'rotation', { duration: 0.5, ease: 'power3.out' }));
+
+                const moveWords = event => {
+                    const bounds = heroTitle.getBoundingClientRect();
+                    const pointerX = (event.clientX - bounds.left) / bounds.width - 0.5;
+                    const pointerY = (event.clientY - bounds.top) / bounds.height - 0.5;
+
+                    heroWords.forEach((word, index) => {
+                        const direction = index % 2 ? -1 : 1;
+                        const depth = 10 + index * 4;
+                        xSetters[index](pointerX * depth * direction);
+                        ySetters[index](pointerY * (8 + index * 2));
+                        rotationSetters[index](pointerX * 3 * direction);
+                    });
+                };
+
+                const resetWords = () => {
+                    heroWords.forEach((word, index) => {
+                        xSetters[index](0);
+                        ySetters[index](0);
+                        rotationSetters[index](0);
+                    });
+                };
+
+                heroTitle.addEventListener('pointermove', moveWords);
+                heroTitle.addEventListener('pointerleave', resetWords);
+                cleanup.push(() => heroTitle.removeEventListener('pointermove', moveWords));
+                cleanup.push(() => heroTitle.removeEventListener('pointerleave', resetWords));
+
+                heroWords.forEach((word, index) => {
+                    const liftWord = () => gsapInstance.to(word, {
+                        scale: 1.075,
+                        duration: 0.28,
+                        ease: 'back.out(2)',
+                        overwrite: 'auto'
+                    });
+                    const lowerWord = () => gsapInstance.to(word, {
+                        scale: 1,
+                        duration: 0.3,
+                        ease: 'power3.out',
+                        overwrite: 'auto'
+                    });
+                    word.addEventListener('pointerenter', liftWord);
+                    word.addEventListener('pointerleave', lowerWord);
+                    cleanup.push(() => word.removeEventListener('pointerenter', liftWord));
+                    cleanup.push(() => word.removeEventListener('pointerleave', lowerWord));
+                });
+            }
+
+            const siteCredit = document.querySelector('.gsap-site-credit');
+            const creditSpark = siteCredit?.querySelector('.site-credit__spark');
+            if (siteCredit && creditSpark) {
+                const moveSparkX = gsapInstance.quickTo(creditSpark, 'x', { duration: 0.5, ease: 'power3.out' });
+                const moveSparkY = gsapInstance.quickTo(creditSpark, 'y', { duration: 0.5, ease: 'power3.out' });
+                const rotateSpark = gsapInstance.quickTo(creditSpark, 'rotation', { duration: 0.55, ease: 'power3.out' });
+                const moveCreditSpark = event => {
+                    const bounds = siteCredit.getBoundingClientRect();
+                    const pointerX = (event.clientX - bounds.left) / bounds.width - 0.5;
+                    const pointerY = (event.clientY - bounds.top) / bounds.height - 0.5;
+                    moveSparkX(pointerX * 24);
+                    moveSparkY(pointerY * 18);
+                    rotateSpark(pointerX * 16);
+                };
+                const resetCreditSpark = () => {
+                    moveSparkX(0);
+                    moveSparkY(0);
+                    rotateSpark(0);
+                };
+
+                siteCredit.addEventListener('pointermove', moveCreditSpark);
+                siteCredit.addEventListener('pointerleave', resetCreditSpark);
+                cleanup.push(() => siteCredit.removeEventListener('pointermove', moveCreditSpark));
+                cleanup.push(() => siteCredit.removeEventListener('pointerleave', resetCreditSpark));
+            }
+
+            const ctaButton = document.querySelector('.gsap-cta-button');
+            if (ctaButton) {
+                const arrow = ctaButton.querySelector('svg');
+                const moveButton = event => {
+                    const bounds = ctaButton.getBoundingClientRect();
+                    gsapInstance.to(ctaButton, {
+                        x: (event.clientX - bounds.left - bounds.width / 2) * 0.12,
+                        y: (event.clientY - bounds.top - bounds.height / 2) * 0.18,
+                        duration: 0.32,
+                        ease: 'power3.out',
+                        overwrite: 'auto'
+                    });
+                };
+                const resetButton = () => {
+                    gsapInstance.to(ctaButton, { x: 0, y: 0, scale: 1, duration: 0.45, ease: 'elastic.out(1, 0.45)' });
+                    if (arrow) gsapInstance.to(arrow, { x: 0, duration: 0.3, ease: 'power3.out' });
+                };
+                const nudgeArrow = () => {
+                    gsapInstance.to(ctaButton, { scale: 1.04, duration: 0.28, ease: 'power3.out' });
+                    if (arrow) gsapInstance.to(arrow, { x: 7, duration: 0.28, ease: 'power3.out' });
+                };
+
+                ctaButton.addEventListener('pointermove', moveButton);
+                ctaButton.addEventListener('pointerenter', nudgeArrow);
+                ctaButton.addEventListener('pointerleave', resetButton);
+                cleanup.push(() => ctaButton.removeEventListener('pointermove', moveButton));
+                cleanup.push(() => ctaButton.removeEventListener('pointerenter', nudgeArrow));
+                cleanup.push(() => ctaButton.removeEventListener('pointerleave', resetButton));
+            }
+
+            return () => cleanup.forEach(removeListener => removeListener());
+        });
+    };
+
+    initGsapExperience();
+
+    const initialVisit = performance.getEntriesByType('navigation')[0]?.type === 'navigate';
+    const initialSection = ['#projects', '#art-finale'].includes(window.location.hash)
+        ? document.querySelector(window.location.hash)
+        : null;
+    if (initialVisit && initialSection) {
+        requestAnimationFrame(() => initialSection.scrollIntoView({ behavior: 'instant' }));
+    }
 
     if (mobileMenuBtn && mobileMenu) {
         mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.add('active'));
@@ -438,27 +815,135 @@ document.addEventListener('DOMContentLoaded', () => {
     const detailContents = document.querySelectorAll('.project-detail-content');
 
     if (gridView && detailsContainer && closeBtn && cardItems.length > 0) {
+        let brandingGridScrollY = 0;
+        const brandingScroller = gridView.closest('#app-wrapper') ?? document.scrollingElement;
+        const projectIds = new Set(Array.from(cardItems, card => card.getAttribute('data-project')));
+
+        const progress = document.createElement('div');
+        progress.className = 'case-progress';
+        progress.setAttribute('role', 'progressbar');
+        progress.setAttribute('aria-label', currentLang === 'es' ? 'Progreso del proyecto' : 'Project progress');
+        progress.setAttribute('aria-valuenow', '0');
+        const progressBar = document.createElement('div');
+        progressBar.className = 'case-progress__bar';
+        progress.append(progressBar);
+        document.body.append(progress);
+
+        const setProgress = window.gsap?.quickSetter(progressBar, 'scaleX') ?? (value => {
+            progressBar.style.setProperty('--case-progress', value);
+        });
+        let progressFrame = null;
+        const updateCaseProgress = () => {
+            progressFrame = null;
+            if (detailsContainer.classList.contains('hidden')) {
+                progress.classList.remove('is-visible');
+                setProgress(0);
+                return;
+            }
+
+            const viewportHeight = document.documentElement.clientHeight;
+            const { top, bottom, height } = detailsContainer.getBoundingClientRect();
+            const startOffset = parseFloat(getComputedStyle(detailsContainer).scrollMarginTop) || 0;
+            const travel = height + startOffset - viewportHeight;
+            const isLongCase = travel >= viewportHeight * 0.75;
+            const isAtCase = top <= startOffset + 1 && bottom > 0;
+            progress.classList.toggle('is-visible', isLongCase && isAtCase);
+            if (!isLongCase) return;
+
+            const fraction = Math.min(1, Math.max(0, (startOffset - top) / travel));
+            progress.setAttribute('aria-valuenow', String(Math.round(fraction * 100)));
+            setProgress(fraction);
+        };
+        const scheduleCaseProgress = () => {
+            if (progressFrame === null) progressFrame = requestAnimationFrame(updateCaseProgress);
+        };
+
+        document.addEventListener('scroll', scheduleCaseProgress, { capture: true, passive: true });
+        window.addEventListener('resize', scheduleCaseProgress);
+        if ('ResizeObserver' in window) new ResizeObserver(scheduleCaseProgress).observe(detailsContainer);
+
+        const getProjectFromHash = () => {
+            const projectId = window.location.hash.replace('#', '');
+            return projectIds.has(projectId) ? projectId : null;
+        };
+
+        const showBrandingProject = (projectId, behavior = 'smooth') => {
+            if (!projectIds.has(projectId)) return;
+
+            gridView.classList.add('hidden');
+            detailsContainer.classList.remove('hidden');
+            detailContents.forEach(content => content.classList.toggle('hidden', content.id !== projectId));
+            scheduleCaseProgress();
+
+            requestAnimationFrame(() => {
+                detailsContainer.scrollIntoView({ behavior, block: 'start' });
+            });
+        };
+
+        const showBrandingGrid = (scrollY = brandingGridScrollY) => {
+            detailsContainer.classList.add('hidden');
+            detailContents.forEach(content => content.classList.add('hidden'));
+            gridView.classList.remove('hidden');
+            scheduleCaseProgress();
+
+            requestAnimationFrame(() => {
+                brandingScroller.scrollTo({ top: scrollY, behavior: 'instant' });
+            });
+        };
+
+        const openBrandingProject = card => {
+            const projectId = card.getAttribute('data-project');
+            if (!projectIds.has(projectId)) return;
+
+            brandingGridScrollY = brandingScroller.scrollTop;
+            window.history.replaceState({
+                brandingView: 'grid',
+                gridScrollY: brandingGridScrollY
+            }, '', `${window.location.pathname}${window.location.search}`);
+            window.history.pushState({
+                brandingProject: projectId,
+                gridScrollY: brandingGridScrollY
+            }, '', `#${projectId}`);
+            showBrandingProject(projectId);
+        };
+
         cardItems.forEach(card => {
-            card.addEventListener('click', () => {
-                const projectId = card.getAttribute('data-project');
-                gridView.classList.add('hidden');
-                detailsContainer.classList.remove('hidden');
-
-                detailContents.forEach(content => content.classList.add('hidden'));
-                const activeContent = document.getElementById(projectId);
-                if (activeContent) activeContent.classList.remove('hidden');
-
-                window.scrollTo({
-                    top: 0,
-                    behavior: 'smooth'
-                });
+            card.setAttribute('role', 'button');
+            card.setAttribute('tabindex', '0');
+            card.addEventListener('click', () => openBrandingProject(card));
+            card.addEventListener('keydown', event => {
+                if (event.key !== 'Enter' && event.key !== ' ') return;
+                event.preventDefault();
+                openBrandingProject(card);
             });
         });
 
         closeBtn.addEventListener('click', () => {
-            detailsContainer.classList.add('hidden');
-            gridView.classList.remove('hidden');
+            if (window.history.state?.brandingProject) {
+                window.history.back();
+                return;
+            }
+
+            window.history.replaceState({ brandingView: 'grid', gridScrollY: 0 }, '', `${window.location.pathname}${window.location.search}`);
+            showBrandingGrid(0);
         });
+
+        window.addEventListener('popstate', event => {
+            const projectId = getProjectFromHash();
+            if (projectId) {
+                brandingGridScrollY = event.state?.gridScrollY ?? brandingGridScrollY;
+                showBrandingProject(projectId, 'auto');
+                return;
+            }
+
+            const savedScrollY = event.state?.gridScrollY ?? brandingGridScrollY;
+            showBrandingGrid(savedScrollY);
+        });
+
+        const initialProject = getProjectFromHash();
+        if (initialProject) {
+            showBrandingProject(initialProject, 'auto');
+        }
     }
 
     /* ==========================================================================
