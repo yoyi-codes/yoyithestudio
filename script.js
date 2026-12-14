@@ -264,65 +264,49 @@ document.addEventListener('DOMContentLoaded', () => {
             }
 
             const siteCredit = document.querySelector('.gsap-site-credit');
-            if (siteCredit && scrollTrigger) {
+            if (siteCredit && 'IntersectionObserver' in window) {
                 const creditLines = gsapInstance.utils.toArray('.site-credit__line', siteCredit);
                 const creditHighlights = gsapInstance.utils.toArray('.site-credit__highlight', siteCredit);
                 const creditSpark = siteCredit.querySelector('.site-credit__spark');
-                const creditSignature = siteCredit.querySelector('.site-credit__signature');
-                const creditRule = siteCredit.querySelector('.site-credit__rule');
                 const creditTimeline = gsapInstance.timeline({
-                    scrollTrigger: {
-                        trigger: siteCredit,
-                        start: 'top 82%',
-                        once: true
-                    },
+                    paused: true,
                     defaults: { ease: 'power3.out' }
                 });
 
-                gsapInstance.set(creditHighlights, { '--highlight-progress': 0 });
-
-                if (creditRule) {
-                    creditTimeline.from(creditRule, {
-                        scaleX: 0,
-                        duration: 0.7
-                    });
-                }
-
                 if (creditSpark) {
                     creditTimeline.from(creditSpark, {
-                        scale: 0.45,
-                        rotation: -55,
+                        scale: 0.75,
+                        rotation: -22,
                         opacity: 0,
-                        duration: 0.72,
-                        ease: 'back.out(1.8)'
-                    }, '-=0.52');
+                        duration: 0.55
+                    }, 0);
                 }
 
                 if (creditLines.length) {
                     creditTimeline.from(creditLines, {
-                        y: 34,
+                        y: 18,
                         opacity: 0,
-                        duration: 0.68,
-                        stagger: 0.12
-                    }, '-=0.48');
+                        duration: 0.55,
+                        stagger: 0.1
+                    }, 0);
                 }
 
                 if (creditHighlights.length) {
-                    creditTimeline.to(creditHighlights, {
+                    creditTimeline.fromTo(creditHighlights, { '--highlight-progress': 0 }, {
                         '--highlight-progress': 1,
                         duration: 0.55,
                         stagger: 0.12,
                         ease: 'power2.out'
-                    }, '-=0.28');
+                    }, 0.3);
                 }
 
-                if (creditSignature) {
-                    creditTimeline.from(creditSignature, {
-                        x: -18,
-                        opacity: 0,
-                        duration: 0.48
-                    }, '-=0.34');
-                }
+                const creditObserver = new IntersectionObserver(([entry]) => {
+                    if (!entry.isIntersecting) return;
+                    creditObserver.disconnect();
+                    creditTimeline.play();
+                }, { threshold: 0.2 });
+                creditObserver.observe(siteCredit);
+                cleanup.push(() => creditObserver.disconnect());
             }
 
             const cta = document.querySelector('.gsap-cta');
@@ -548,7 +532,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initGsapExperience();
 
     const initialVisit = performance.getEntriesByType('navigation')[0]?.type === 'navigate';
-    const initialSection = ['#projects', '#art-finale'].includes(window.location.hash)
+    const initialSection = ['#projects', '#art-finale', '#site-credit'].includes(window.location.hash)
         ? document.querySelector(window.location.hash)
         : null;
     if (initialVisit && initialSection) {

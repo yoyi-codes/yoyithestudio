@@ -691,42 +691,37 @@ button,
 /* Firma de autoría de la web */
 .site-credit {
     position: relative;
-    z-index: 10;
     isolation: isolate;
     overflow: hidden;
-    padding: clamp(3.75rem, 8vw, 7rem) clamp(1.5rem, 6vw, 5rem);
+    padding: clamp(2.25rem, 5vw, 4rem) clamp(1.25rem, 5vw, 4rem);
     color: var(--yoyi-dark);
     background: var(--primary-bg);
-    border-top: 4px solid var(--yoyi-dark);
+    border: 4px solid #000;
+    border-radius: 1.5rem;
+    box-shadow: 8px 8px 0 #000;
 }
 
 .site-credit::before {
     content: '';
     position: absolute;
-    top: -5rem;
-    right: clamp(-4rem, -2vw, -1rem);
+    top: -4rem;
+    right: -2rem;
     z-index: -1;
-    width: clamp(10rem, 24vw, 22rem);
+    width: clamp(9rem, 23vw, 15rem);
     aspect-ratio: 1;
     border-radius: 50%;
     background: rgb(244 147 157 / 20%);
     filter: blur(1px);
 }
 
-.site-credit__inner {
-    position: relative;
-    width: min(100%, 72rem);
-    margin-inline: auto;
-}
-
 .site-credit__copy {
-    max-width: 19ch;
+    max-width: 22ch;
     margin: 0;
     font-family: var(--font-body);
-    font-size: clamp(1.9rem, 5.2vw, 4.8rem);
+    font-size: clamp(1.75rem, 4vw, 3.5rem);
     font-weight: 400;
-    line-height: 1.08;
-    letter-spacing: -0.055em;
+    line-height: 1.15;
+    letter-spacing: -0.04em;
     text-wrap: balance;
 }
 
@@ -737,7 +732,7 @@ button,
 .site-credit__line--intro {
     margin-bottom: .42em;
     color: rgb(28 28 28 / 62%);
-    font-size: .43em;
+    font-size: .53em;
     font-weight: 500;
     letter-spacing: -.025em;
 }
@@ -767,32 +762,13 @@ button,
 
 .site-credit__spark {
     position: absolute;
-    top: -.8rem;
-    right: clamp(0rem, 4vw, 3rem);
+    top: clamp(1.25rem, 4vw, 3rem);
+    right: clamp(1.25rem, 4vw, 3rem);
     color: var(--yoyi-yellow);
     font-family: var(--font-display);
-    font-size: clamp(2.2rem, 5vw, 4.8rem);
+    font-size: clamp(1.5rem, 4vw, 3.2rem);
     line-height: 1;
     filter: drop-shadow(3px 3px 0 var(--yoyi-dark));
-}
-
-.site-credit__signature {
-    display: block;
-    margin-top: clamp(2.5rem, 5vw, 4.5rem);
-    font-family: var(--font-display);
-    font-size: clamp(.6rem, 1.1vw, .76rem);
-    letter-spacing: .13em;
-    color: rgb(28 28 28 / 48%);
-}
-
-.site-credit__rule {
-    position: absolute;
-    right: 0;
-    bottom: 0;
-    left: 0;
-    height: 4px;
-    background: var(--yoyi-dark);
-    transform-origin: left center;
 }
 
 /* Transición breve entre Home y categorías */
@@ -1047,9 +1023,7 @@ html[data-category-arrival="fading"]::before {
     .gsap-cta-line,
     .gsap-cta-button,
     .site-credit__line,
-    .site-credit__spark,
-    .site-credit__signature,
-    .site-credit__rule {
+    .site-credit__spark {
         opacity: 1 !important;
         transform: none !important;
     }
