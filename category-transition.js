@@ -1,5 +1,6 @@
 (() => {
-    const route = pathname => pathname.match(/\/(es|en)\/(?:(index|art|audiovisual|branding|uxui)\.html)?$/);
+    const normalizePath = pathname => pathname.replace(/\/$/, '').replace(/\.html$/, '').replace(/\/index$/, '');
+    const route = pathname => normalizePath(pathname).match(/\/(es|en)(?:\/(art|audiovisual|branding|uxui))?$/);
     const currentRoute = route(window.location.pathname);
     if (!currentRoute) return;
 
@@ -39,12 +40,18 @@
     try {
         const stored = sessionStorage.getItem(storageKey);
         sessionStorage.removeItem(storageKey);
-        if (stored) arrival = JSON.parse(stored);
+        if (stored) {
+            const pending = JSON.parse(stored);
+            const target = new URL(pending.href);
+            const current = window.location;
+            if (target.origin === current.origin && normalizePath(target.pathname) === normalizePath(current.pathname)
+                && target.search === current.search && target.hash === current.hash) arrival = pending;
+        }
     } catch {
         // The page can render as usual without session storage.
     }
 
-    if (!reducedMotion.matches && arrival?.href === window.location.href
+    if (!reducedMotion.matches && arrival
         && colors.has(arrival.category) && Date.now() - arrival.time < 10000) {
         // Apply the same color while the browser is still parsing the head.
         root.dataset.categoryArrival = 'covered';
